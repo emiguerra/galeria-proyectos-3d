@@ -550,7 +550,7 @@ function buildControls(){
   const bar = document.createElement('div'); bar.id='controls';
   pauseBtn = document.createElement('button'); pauseBtn.textContent='⏸ pausar giro';
   orientBtn = document.createElement('button'); orientBtn.textContent='✥ orientar piezas';
-  bar.append(pauseBtn, orientBtn); document.body.appendChild(bar);
+  bar.append(pauseBtn); document.body.appendChild(bar);   // "orientar piezas" comentado (solo ?edit)
   pauseBtn.onclick = ()=>{ paused=!paused; pauseBtn.textContent = paused?'▶ reanudar giro':'⏸ pausar giro'; pauseBtn.classList.toggle('on',paused); };
   orientBtn.onclick = ()=> editMode ? exitEdit() : enterEdit();
 
