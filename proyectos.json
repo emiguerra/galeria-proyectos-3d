@@ -10,8 +10,8 @@
       "descripcion": "Dispositivo de experimentación sonora: graba, edita y superpone sonidos con 9 efectos, pantalla y LEDs, para crear composiciones irrepetibles. Marco en Schafer y Miyara.",
       "color": null,
       "rot": [
-        -3,
-        30,
+        0,
+        0,
         0
       ]
     },
@@ -53,8 +53,8 @@
       "color": null,
       "rot": [
         0,
-        0,
-        90
+        -119,
+        0
       ]
     },
     {
