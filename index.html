@@ -187,6 +187,13 @@ const slots = [];
 let ringR = 6;
 let laidOut = false;
 let autoRotate = true;
+let focused = null;                 // pieza enfocada al centro (clic)
+const camGoal = new THREE.Vector3();
+const tgtGoal = new THREE.Vector3();
+const defaultCam = new THREE.Vector3();
+const defaultTarget = new THREE.Vector3();
+const frontAnchor = new THREE.Vector3();
+const focusCam = new THREE.Vector3();
 let hovered = null;
 let forced = null;
 
@@ -328,11 +335,16 @@ function layout(){
     s.pivot.position.set(Math.cos(a)*ringR, 0, Math.sin(a)*ringR);
   });
 
-  // encuadre: elevación media + centro desplazado a la derecha (el sidebar ocupa la izquierda)
-  const shift = -ringR*0.17;
+  // encuadre: casi centrado (leve desplazamiento por el texto de la izquierda), con aire
+  const shift = -ringR*0.05;
+  defaultTarget.set(shift, 0, 0);
+  defaultCam.set(shift, ringR*0.6, ringR*2.25);
+  frontAnchor.set(0, 0, ringR);                 // = centro de la pieza al frente (queda centrada)
+  focusCam.set(0, ringR*0.22, ringR*2.0);       // cámara acercada, elevación suave
   if(!laidOut){
-    controls.target.set(shift, 0, 0);
-    camera.position.set(shift, ringR*0.62, ringR*1.95);
+    controls.target.copy(defaultTarget);
+    camera.position.copy(defaultCam);
+    camGoal.copy(defaultCam); tgtGoal.copy(defaultTarget);
     laidOut = true;
   }
   controls.update();
@@ -403,6 +415,16 @@ renderer.domElement.addEventListener('pointermove', (e)=>{
 // mientras la lista controla la ficha, el raycast no la pisa
 let overUI=false;
 
+// clic en una pieza (o en su nombre) = traerla al centro; clic en vacío = salir
+renderer.domElement.addEventListener('click', (e)=>{
+  if(editMode) return;
+  const pr=new THREE.Vector2((e.clientX/innerWidth)*2-1, -(e.clientY/innerHeight)*2+1);
+  ray.setFromCamera(pr, camera);
+  const hits=ray.intersectObjects(ring.children, true);
+  for(const h of hits){ let o=h.object; while(o){ if(o.userData.slot){ focusCenter(slots.indexOf(o.userData.slot)); return; } o=o.parent; } }
+  unfocus();
+});
+
 function setHover(slot){
   if(slot===hovered) return;
   hovered = slot;
@@ -422,7 +444,23 @@ function hoverTest(){
 function focusSlot(i){ overUI=true; setHover(slots[i]); const r=indexEl.children[i];
   if(r){ r.classList.add('active'); const rc=r.getBoundingClientRect(); moveCard(rc.right+14, rc.top-10); } }
 function clearFocus(){ overUI=false; setHover(null); }
-function lookAtSlot(i){ forced = -slots[i].angle - Math.PI/2; }
+function focusCenter(i){
+  const s = slots[i];
+  if(focused === s){ unfocus(); return; }   // clic de nuevo = salir
+  focused = s; paused = true;
+  forced = s.angle - Math.PI/2;              // trae la pieza al frente del anillo
+  tgtGoal.copy(frontAnchor); camGoal.copy(focusCam);
+  setHover(s);
+  [...indexEl.children].forEach((b,j)=> b.classList.toggle('active', j===i));
+  moveCard(innerWidth*0.56, innerHeight*0.28);
+}
+function unfocus(){
+  if(!focused) return;
+  focused = null; paused = false; forced = null;
+  tgtGoal.copy(defaultTarget); camGoal.copy(defaultCam);
+  setHover(null); [...indexEl.children].forEach(b=>b.classList.remove('active'));
+}
+const lookAtSlot = focusCenter;   // alias (lista)
 
 // ---------- loop ----------
 const clock = new THREE.Clock();
@@ -458,8 +496,12 @@ function animate(){
     }
   });
 
+  // animación suave de cámara hacia su objetivo (enfoque al centro / vuelta a la órbita)
+  const kf = Math.min(1, dt*3.2);
+  camera.position.lerp(camGoal, kf);
+  controls.target.lerp(tgtGoal, kf);
   controls.update();
-  if(!editMode && !overUI) hoverTest();
+  if(!editMode && !overUI && !focused) hoverTest();
   renderer.render(scene, camera);
 }
 
@@ -490,6 +532,7 @@ function refreshEditor(){
 }
 
 function enterEdit(){
+  unfocus();
   editMode = true; selEl.style.display='block';
   controls.enableRotate = false;               // arrastrar gira la PIEZA, no la cámara
   orientBtn.textContent = '✓ listo (salir)'; orientBtn.classList.add('on');
