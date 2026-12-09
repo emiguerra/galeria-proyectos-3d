@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Galería 3D — Proyectos de estudiantes</title>
+<title>Taller de diseño de máquinas computacionales DIS8645 — Examen 2026-2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -19,11 +19,13 @@
   #app{position:fixed;inset:0}
   canvas{display:block;touch-action:none}
 
-  header{position:fixed;top:0;left:0;right:0;z-index:5;padding:24px 30px;
-    display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-  header h1{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-  header .sub{font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin-top:6px;max-width:240px;line-height:1.6}
-  header .hint{font-size:10px;color:var(--muted);letter-spacing:.04em;text-align:right;line-height:1.9;text-transform:uppercase}
+  /* sidebar navegador (izquierda) */
+  #sidebar{position:fixed;left:0;top:0;bottom:0;width:276px;z-index:6;padding:26px 20px 20px;
+    display:flex;flex-direction:column;gap:16px;
+    background:linear-gradient(90deg,rgba(242,241,236,.96),rgba(242,241,236,.80));
+    border-right:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  #sidebar .brand h1{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;line-height:1.5}
+  #sidebar .brand .sub{font-size:10px;color:var(--muted);letter-spacing:.12em;margin-top:8px;text-transform:uppercase}
 
   #card{position:fixed;z-index:6;max-width:320px;padding:16px 18px;border-radius:4px;
     background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);
@@ -38,13 +40,18 @@
   #card p{font-size:11.5px;line-height:1.6;color:#33353d;margin-top:11px;font-weight:400}
   #card .pend{font-size:10.5px;color:#b06a00;margin-top:11px;letter-spacing:.02em}
 
-  #index{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:7px;
-    justify-content:center;flex-wrap:wrap;padding:18px 16px;pointer-events:none}
-  #index button{pointer-events:auto;cursor:pointer;font-family:inherit;font-size:9.5px;font-weight:500;
-    letter-spacing:.08em;color:var(--muted);background:rgba(255,255,255,.6);text-transform:uppercase;
-    border:1px solid var(--line);border-radius:3px;padding:7px 11px;transition:.16s}
-  #index button:hover,#index button.active{color:var(--bg);background:var(--ink);border-color:var(--ink)}
-  #index button.pend{border-style:dashed;opacity:.65}
+  #index{display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1;margin:2px -6px;padding:2px 6px}
+  #index button{display:flex;gap:9px;align-items:baseline;text-align:left;width:100%;cursor:pointer;
+    font-family:inherit;font-size:10.5px;font-weight:500;letter-spacing:.02em;line-height:1.3;color:var(--ink);
+    background:transparent;border:0;border-left:2px solid transparent;padding:9px 10px;transition:.14s}
+  #index button:hover,#index button.active{background:rgba(20,21,26,.06);border-left-color:var(--ink)}
+  #index button .n{color:var(--muted);font-size:9px;flex:0 0 auto}
+  #index button .t{flex:1}
+  #index button.pend{opacity:.5}
+  #index button.pend .t::after{content:" ◌";color:#b06a00}
+  .repo{font-size:9.5px;letter-spacing:.07em;color:var(--muted);text-decoration:none;text-transform:uppercase;
+    padding-top:14px;border-top:1px solid var(--line);transition:.14s;display:block}
+  .repo:hover{color:var(--ink)}
 
   #loader{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:16px;background:var(--bg);transition:opacity .6s ease}
@@ -81,13 +88,14 @@
 <body>
 <div id="app"></div>
 
-<header>
-  <div>
-    <h1>Proyectos 3D</h1>
-    <div class="sub">Taller de Interacción · Escuela de Diseño UDP · Examen 2026-2</div>
+<aside id="sidebar">
+  <div class="brand">
+    <h1>Taller de diseño de máquinas computacionales DIS8645</h1>
+    <div class="sub">Examen 2026-2</div>
   </div>
-  <div class="hint">arrastra para rotar · scroll para acercar<br>cursor sobre una pieza para ver su ficha</div>
-</header>
+  <nav id="index"></nav>
+  <a class="repo" href="https://github.com/disenoUDP/dis8645-2026-2/tree/main/examen" target="_blank" rel="noopener">↗ Repositorio del examen</a>
+</aside>
 
 <div id="card">
   <div class="tag"><span class="dot"></span><span class="code">—</span></div>
@@ -96,7 +104,6 @@
   <p></p>
 </div>
 
-<nav id="index"></nav>
 <div id="loader"><div class="spin"></div><div class="pct">cargando modelos…</div></div>
 
 <script type="importmap">
@@ -164,9 +171,9 @@ const floor = new THREE.Mesh(
 floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true; controls.dampingFactor = 0.08;
-controls.minDistance = 5; controls.maxDistance = 60;
-controls.maxPolarAngle = Math.PI * 0.5;
+controls.enableDamping = false;
+// el usuario NO manipula la cámara: solo animación 3D + interacciones de mouse (hover/ficha)
+controls.enableRotate = false; controls.enablePan = false; controls.enableZoom = false;
 controls.target.set(0, 0, 0);
 
 const ring = new THREE.Group();
@@ -320,11 +327,11 @@ function layout(){
     s.pivot.position.set(Math.cos(a)*ringR, 0, Math.sin(a)*ringR);
   });
 
-  // encuadre: elevación media para que la órbita se lea como órbita (no de canto) y las piezas no se crucen
-  controls.maxDistance = ringR*4.5;
-  controls.minDistance = ringR*0.5;
+  // encuadre: elevación media + centro desplazado a la derecha (el sidebar ocupa la izquierda)
+  const shift = -ringR*0.17;
   if(!laidOut){
-    camera.position.set(0, ringR*0.62, ringR*1.95);
+    controls.target.set(shift, 0, 0);
+    camera.position.set(shift, ringR*0.62, ringR*1.95);
     laidOut = true;
   }
   controls.update();
@@ -340,7 +347,9 @@ function layout(){
 function buildIndex(activos){
   activos.forEach((data, i)=>{
     const b = document.createElement('button');
-    b.textContent = data.titulo && data.titulo.length>26 ? data.titulo.slice(0,24)+'…' : (data.titulo || data.id);
+    const num = (data.id.match(/(\d+)/)||['','·'])[1];
+    b.innerHTML = `<span class="n">${num}</span><span class="t"></span>`;
+    b.querySelector('.t').textContent = data.titulo || data.id;
     b.title = data.titulo || data.id;
     if(data.pendiente) b.classList.add('pend');
     b.onmouseenter = ()=> focusSlot(i);
@@ -390,6 +399,11 @@ renderer.domElement.addEventListener('pointermove', (e)=>{
   pointer.y=-(e.clientY/innerHeight)*2+1;
   mouseX=e.clientX; mouseY=e.clientY;
 });
+// al estar sobre el sidebar, la lista controla la ficha (el raycast no la borra)
+let overUI=false;
+const sidebarEl=document.getElementById('sidebar');
+sidebarEl.addEventListener('pointerenter', ()=> overUI=true);
+sidebarEl.addEventListener('pointerleave', ()=> overUI=false);
 
 function setHover(slot){
   if(slot===hovered) return;
@@ -407,7 +421,8 @@ function hoverTest(){
   setHover(slot);
   if(hovered) moveCard(mouseX, mouseY);
 }
-function focusSlot(i){ setHover(slots[i]); const r=indexEl.children[i]; if(r) r.classList.add('active'); }
+function focusSlot(i){ setHover(slots[i]); const r=indexEl.children[i];
+  if(r){ r.classList.add('active'); const rc=r.getBoundingClientRect(); moveCard(rc.right+2, rc.top-10); } }
 function clearFocus(){ setHover(null); }
 function lookAtSlot(i){ forced = -slots[i].angle - Math.PI/2; }
 
@@ -446,7 +461,7 @@ function animate(){
   });
 
   controls.update();
-  if(!editMode) hoverTest();
+  if(!editMode && !overUI) hoverTest();
   renderer.render(scene, camera);
 }
 
@@ -484,7 +499,6 @@ function enterEdit(){
 }
 function exitEdit(){
   editMode = false; selEl.style.display='none';
-  controls.enableRotate = true;
   orientBtn.textContent = '✥ orientar piezas'; orientBtn.classList.remove('on');
   [...indexEl.children].forEach(b=>b.classList.remove('active'));
 }
