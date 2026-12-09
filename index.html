@@ -549,8 +549,8 @@ function buildControls(){
   // barra de botones siempre visible
   const bar = document.createElement('div'); bar.id='controls';
   pauseBtn = document.createElement('button'); pauseBtn.textContent='⏸ pausar giro';
-  orientBtn = document.createElement('button'); orientBtn.textContent='✥ orientar piezas'; // oculto (solo ?edit)
-  bar.append(pauseBtn); document.body.appendChild(bar);
+  orientBtn = document.createElement('button'); orientBtn.textContent='✥ orientar piezas';
+  bar.append(pauseBtn, orientBtn); document.body.appendChild(bar);
   pauseBtn.onclick = ()=>{ paused=!paused; pauseBtn.textContent = paused?'▶ reanudar giro':'⏸ pausar giro'; pauseBtn.classList.toggle('on',paused); };
   orientBtn.onclick = ()=> editMode ? exitEdit() : enterEdit();
 
