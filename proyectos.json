@@ -1,0 +1,118 @@
+{
+  "_instrucciones": "titulo/estudiantes/descripcion libres. 'color' recolorea el modelo (hex); null = conserva su color propio. 'rot':[x,y,z] en grados orienta la pieza. 'activo:false' la oculta.",
+  "proyectos": [
+    {
+      "id": "grupo-01",
+      "modelo": "models/grupo-01.glb",
+      "pendiente": false,
+      "titulo": "YARETA",
+      "estudiantes": "Dayana Pañitrur · Camila Ramírez · Bianka Vilchez",
+      "descripcion": "Dispositivo de experimentación sonora: graba, edita y superpone sonidos con 9 efectos, pantalla y LEDs, para crear composiciones irrepetibles. Marco en Schafer y Miyara.",
+      "color": null,
+      "rot": [
+        -3,
+        30,
+        0
+      ]
+    },
+    {
+      "id": "grupo-02",
+      "modelo": "models/grupo-02.glb",
+      "pendiente": false,
+      "titulo": "Lenguaje que existe solo cuando nos encontramos",
+      "estudiantes": "Antonia Loch · Anais Marschhausen · Carla Nuñez · Hugo Montoya",
+      "descripcion": "Instalación para dos personas: un teclado de 4 botones y un micrófono. Al mezclar sus sonidos nace una figura visual única. Una tecnología con amnesia: no queda registro.",
+      "color": null,
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "grupo-03",
+      "modelo": "models/grupo-03.glb",
+      "pendiente": false,
+      "titulo": "Bio-Synth",
+      "estudiantes": "Magdalena Balart · Catalina Oyanedel · Yaira Ruiz · Marcela Zuñiga",
+      "descripcion": "Objeto-experiencia sobre biodiversidad y especies amenazadas: invita a la escucha atenta de la biofonía (Krause) desde el pensamiento de Haraway.",
+      "color": null,
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "grupo-04",
+      "modelo": "models/grupo-04.glb",
+      "pendiente": false,
+      "titulo": "Insano_444",
+      "estudiantes": "Emilia Contreras · Kristel Ladrón de Guevara · Monserrat Paredes · Katalina Riquelme",
+      "descripcion": "Juego de nave espacial guiado solo por el sonido (paneo estéreo). Botones y giroscopio, con una sola pantalla mínima. Inspirado en Christine Sun Kim.",
+      "color": null,
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "grupo-05",
+      "modelo": "models/grupo-05.glb",
+      "pendiente": false,
+      "titulo": "Te escucho sonar, Santiago.",
+      "estudiantes": "Francisca Palma · Nicolás Valdés · Santiago Cifuentes · Tomás Catrileo",
+      "descripcion": "Instalación sobre justicia acústica (LaBelle): un mapa de cobre de Santiago con sensores capacitivos reproduce grabaciones propias de trayectos por la ciudad.",
+      "color": null,
+      "rot": [
+        86,
+        179,
+        0
+      ]
+    },
+    {
+      "id": "grupo-06",
+      "modelo": "models/grupo-06.glb",
+      "pendiente": false,
+      "titulo": "Una vida en sonidos",
+      "estudiantes": "Belén Castillo · Martina Fernández · Maite Villarroel · Nacha Zamudio",
+      "descripcion": "Máquina tipo radio antigua que recorre con sonido la vida de cuatro personas chilenas por etapas; en la vejez el audio se corrompe y un botón permite 'recordar'.",
+      "color": null,
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "grupo-07",
+      "modelo": "models/grupo-07.glb",
+      "pendiente": false,
+      "titulo": "En un ratito — Para cuando me extrañes",
+      "estudiantes": "Isidora Díaz · Natalia Gutiérrez · Carlo Martínez · Natalia Pilar",
+      "descripcion": "Objeto de velador para infancias de 3 a 4 años: cuentos, música o un mensaje grabado de quien las cuida, con tres botones y personajes en pantalla.",
+      "color": "#e8a0bf",
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "grupo-08",
+      "modelo": "models/grupo-08.glb",
+      "pendiente": false,
+      "titulo": "9dB — memoria residual",
+      "estudiantes": "Vanessa García · Isidora Pérez · Narely Riquelme · Angel Sabogal",
+      "descripcion": "Cápsula sonora que recupera y transforma los sonidos cotidianos de la vida universitaria. Tres botones y un potenciómetro sobre una matriz de 9 fragmentos.",
+      "color": "#7a3f8f",
+      "iridescent": true,
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    }
+  ]
+}
