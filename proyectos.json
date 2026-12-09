@@ -92,10 +92,10 @@
       "titulo": "En un ratito — Para cuando me extrañes",
       "estudiantes": "Isidora Díaz · Natalia Gutiérrez · Carlo Martínez · Natalia Pilar",
       "descripcion": "Objeto de velador para infancias de 3 a 4 años: cuentos, música o un mensaje grabado de quien las cuida, con tres botones y personajes en pantalla.",
-      "color": "#e8a0bf",
+      "color": null,
       "rot": [
         0,
-        180,
+        0,
         0
       ]
     },

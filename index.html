@@ -19,11 +19,10 @@
   #app{position:fixed;inset:0}
   canvas{display:block;touch-action:none}
 
-  /* sidebar navegador (izquierda) */
-  #sidebar{position:fixed;left:0;top:0;bottom:0;width:276px;z-index:6;padding:26px 20px 20px;
-    display:flex;flex-direction:column;gap:16px;
-    background:linear-gradient(90deg,rgba(242,241,236,.96),rgba(242,241,236,.80));
-    border-right:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  /* sidebar navegador (izquierda) — solo texto, sin bloque; protagonistas = los modelos */
+  #sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:6;padding:26px 22px 20px;
+    display:flex;flex-direction:column;gap:16px;pointer-events:none}
+  #sidebar .brand{pointer-events:none}
   #sidebar .brand h1{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;line-height:1.5}
   #sidebar .brand .sub{font-size:10px;color:var(--muted);letter-spacing:.12em;margin-top:8px;text-transform:uppercase}
 
@@ -40,17 +39,19 @@
   #card p{font-size:11.5px;line-height:1.6;color:#33353d;margin-top:11px;font-weight:400}
   #card .pend{font-size:10.5px;color:#b06a00;margin-top:11px;letter-spacing:.02em}
 
-  #index{display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1;margin:2px -6px;padding:2px 6px}
-  #index button{display:flex;gap:9px;align-items:baseline;text-align:left;width:100%;cursor:pointer;
-    font-family:inherit;font-size:10.5px;font-weight:500;letter-spacing:.02em;line-height:1.3;color:var(--ink);
-    background:transparent;border:0;border-left:2px solid transparent;padding:9px 10px;transition:.14s}
-  #index button:hover,#index button.active{background:rgba(20,21,26,.06);border-left-color:var(--ink)}
-  #index button .n{color:var(--muted);font-size:9px;flex:0 0 auto}
+  #index{display:flex;flex-direction:column;gap:3px;overflow-y:auto;flex:1;margin:2px 0;padding:2px 0;pointer-events:none}
+  #index button{display:flex;gap:9px;align-items:baseline;text-align:left;cursor:pointer;pointer-events:auto;
+    align-self:flex-start;max-width:100%;
+    font-family:inherit;font-size:10.5px;font-weight:500;letter-spacing:.02em;line-height:1.3;color:var(--muted);
+    background:transparent;border:0;padding:5px 0;transition:color .14s}
+  #index button:hover,#index button.active{color:var(--ink)}
+  #index button .n{color:#bdbdba;font-size:9px;flex:0 0 auto}
+  #index button:hover .n,#index button.active .n{color:var(--ink)}
   #index button .t{flex:1}
-  #index button.pend{opacity:.5}
+  #index button.pend{opacity:.55}
   #index button.pend .t::after{content:" ◌";color:#b06a00}
   .repo{font-size:9.5px;letter-spacing:.07em;color:var(--muted);text-decoration:none;text-transform:uppercase;
-    padding-top:14px;border-top:1px solid var(--line);transition:.14s;display:block}
+    transition:color .14s;align-self:flex-start;pointer-events:auto}
   .repo:hover{color:var(--ink)}
 
   #loader{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;
@@ -399,11 +400,8 @@ renderer.domElement.addEventListener('pointermove', (e)=>{
   pointer.y=-(e.clientY/innerHeight)*2+1;
   mouseX=e.clientX; mouseY=e.clientY;
 });
-// al estar sobre el sidebar, la lista controla la ficha (el raycast no la borra)
+// mientras la lista controla la ficha, el raycast no la pisa
 let overUI=false;
-const sidebarEl=document.getElementById('sidebar');
-sidebarEl.addEventListener('pointerenter', ()=> overUI=true);
-sidebarEl.addEventListener('pointerleave', ()=> overUI=false);
 
 function setHover(slot){
   if(slot===hovered) return;
@@ -421,9 +419,9 @@ function hoverTest(){
   setHover(slot);
   if(hovered) moveCard(mouseX, mouseY);
 }
-function focusSlot(i){ setHover(slots[i]); const r=indexEl.children[i];
-  if(r){ r.classList.add('active'); const rc=r.getBoundingClientRect(); moveCard(rc.right+2, rc.top-10); } }
-function clearFocus(){ setHover(null); }
+function focusSlot(i){ overUI=true; setHover(slots[i]); const r=indexEl.children[i];
+  if(r){ r.classList.add('active'); const rc=r.getBoundingClientRect(); moveCard(rc.right+14, rc.top-10); } }
+function clearFocus(){ overUI=false; setHover(null); }
 function lookAtSlot(i){ forced = -slots[i].angle - Math.PI/2; }
 
 // ---------- loop ----------
